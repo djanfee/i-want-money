@@ -1,4 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
+import https from 'node:https'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -7,11 +8,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    vue(),
-    vueJsx(),
-    vueDevTools(),
-  ],
+  plugins: [vue(), vueJsx(), vueDevTools()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -42,14 +39,18 @@ export default defineConfig({
       },
       // 接口二：游戏 spin（nexuragaming）
       '/api-spin': {
-        target: 'https://nexuragaming.com',
+        target: 'https://betsky.me',
         changeOrigin: true,
         secure: false,
+        agent: new https.Agent({
+          rejectUnauthorized: false,
+          keepAlive: false,
+        }),
         rewrite: (path) => path.replace(/^\/api-spin/, ''),
         configure: (proxy) => {
           proxy.on('proxyReq', (proxyReq) => {
-            proxyReq.setHeader('origin', 'https://cdn.nexuragaming.com')
-            proxyReq.setHeader('referer', 'https://cdn.nexuragaming.com/')
+            proxyReq.setHeader('origin', 'https://betsky.me')
+            proxyReq.setHeader('referer', 'https://betsky.me/')
           })
         },
       },

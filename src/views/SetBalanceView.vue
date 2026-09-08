@@ -128,7 +128,7 @@ const handleReset = (formEl: FormInstance | undefined) => {
 
 <style scoped>
 .page {
-  min-height: calc(100vh - 56px);
+  flex: 1;
   width: 100%;
   display: flex;
   align-items: center;

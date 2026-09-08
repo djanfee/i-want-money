@@ -1,25 +1,48 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import AnnouncementBar from './components/AnnouncementBar.vue'
 </script>
 
 <template>
-  <nav class="navbar">
-    <div class="navbar__inner">
-      <span class="navbar__brand">MONEY DADY</span>
-      <div class="navbar__links">
-        <RouterLink to="/" class="navbar__link">首页</RouterLink>
-        <RouterLink to="/set-balance" class="navbar__link">设置余额</RouterLink>
-      </div>
+  <div class="app">
+    <header class="app-header">
+      <nav class="navbar">
+        <div class="navbar__inner">
+          <span class="navbar__brand">MONEY DADY</span>
+          <div class="navbar__links">
+            <RouterLink to="/" class="navbar__link">首页</RouterLink>
+            <RouterLink to="/set-balance" class="navbar__link">设置余额</RouterLink>
+          </div>
+        </div>
+      </nav>
+      <AnnouncementBar />
+    </header>
+    <div class="app-body">
+      <RouterView />
     </div>
-  </nav>
-  <RouterView />
+  </div>
 </template>
 
 <style scoped>
-.navbar {
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
   height: 56px;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
@@ -58,7 +81,9 @@ import { RouterLink, RouterView } from 'vue-router'
   font-weight: 500;
   color: #4b5563;
   text-decoration: none;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .navbar__link:hover {
