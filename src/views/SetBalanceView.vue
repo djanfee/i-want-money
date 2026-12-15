@@ -41,7 +41,7 @@ const handleSubmit = async (formEl: FormInstance | undefined) => {
     if (!valid) return
     submitting.value = true
     try {
-      const res = await fetch('/api-balance/merchant_demo_api/api/v1/game/set_balance', {
+      const res = await fetch('/merchant_demo_api/api/v1/game/set_balance', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

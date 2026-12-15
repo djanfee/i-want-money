@@ -12,6 +12,8 @@ import AnnouncementBar from './components/AnnouncementBar.vue'
           <div class="navbar__links">
             <RouterLink to="/" class="navbar__link">首页</RouterLink>
             <RouterLink to="/set-balance" class="navbar__link">设置余额</RouterLink>
+            <RouterLink to="/set-rtp" class="navbar__link">设置 RTP</RouterLink>
+            <RouterLink to="/query-rtp" class="navbar__link">查询 RTP</RouterLink>
           </div>
         </div>
       </nav>
@@ -94,5 +96,25 @@ import AnnouncementBar from './components/AnnouncementBar.vue'
 .navbar__link.router-link-active {
   background: #ede9fe;
   color: #6d28d9;
+}
+@media (max-width: 560px) {
+  .navbar {
+    height: auto;
+  }
+
+  .navbar__inner {
+    flex-direction: column;
+    padding: 6px;
+  }
+
+  .navbar__links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .navbar__link {
+    padding: 6px;
+  }
 }
 </style>

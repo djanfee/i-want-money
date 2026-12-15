@@ -31,11 +31,10 @@ export default defineConfig({
           })
         },
       },
-      // 接口三：设置余额（本地 demo）
-      '/api-balance': {
-        target: 'http://127.0.0.1:8889',
-        changeOrigin: false,
-        rewrite: (path) => path.replace(/^\/api-balance/, ''),
+      // 商户游戏接口，保留完整请求路径
+      '/merchant_demo_api/api/v1/game/': {
+        target: 'http://192.168.0.27:8889',
+        changeOrigin: true,
       },
       // 接口二：游戏 spin（nexuragaming）
       '/api-spin': {
